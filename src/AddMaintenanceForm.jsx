@@ -32,11 +32,8 @@ const generateAndDownloadICS = (formData, t) => {
     'END:VEVENT', 'END:VCALENDAR',
   ].join('\r\n');
 
-  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
-  const url  = URL.createObjectURL(blob);
-  window.open(url, '_blank');
-  // Limpiamos después de un delay para dar tiempo al navegador de leer el blob
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
+  const dataUri = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  window.location.href = dataUri;
 };
 
 // ── Component ───────────────────────────────────────────────────

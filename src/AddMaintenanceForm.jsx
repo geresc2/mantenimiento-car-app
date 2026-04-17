@@ -34,9 +34,9 @@ const generateAndDownloadICS = (formData, t) => {
 
   const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
   const url  = URL.createObjectURL(blob);
-  const a    = Object.assign(document.createElement('a'), { href: url, download: 'mantenimiento.ics' });
-  a.click();
-  URL.revokeObjectURL(url);
+  window.open(url, '_blank');
+  // Limpiamos después de un delay para dar tiempo al navegador de leer el blob
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 };
 
 // ── Component ───────────────────────────────────────────────────
